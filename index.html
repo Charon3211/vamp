@@ -12,26 +12,54 @@ button{cursor:pointer;background:#ffffff0b;border:1px solid var(--line);border-r
 button:active{transform:scale(.95)}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 [hidden]{display:none!important}
 h1,h2,h3.t{font-family:Cinzel,Georgia,serif}.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
-#app{height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0,#4c051966,#09090b 55%);user-select:none}
+#app{height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,#0000),radial-gradient(1px 1px at 78% 9%,#fff6 50%,#0000),radial-gradient(1px 1px at 92% 34%,#fff5 50%,#0000),radial-gradient(1px 1px at 6% 61%,#fff4 50%,#0000),radial-gradient(ellipse at 50% 0,#4c051977,#09090b 55%);user-select:none}
 header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
 header h1{flex:1;font-size:19px;letter-spacing:.1em;text-shadow:0 0 18px var(--red)}header small{display:block;color:var(--dim);font-size:12px}
 header button{font-size:12px}
 #days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 8px 8px}
 #days button{padding:6px 0;font-size:12px;display:grid;justify-items:center;gap:4px}
 #days button[aria-current=true]{background:#881337;border-color:var(--red);box-shadow:0 0 18px #e11d4877}
-#days i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--pink) calc(var(--p)*1%),#ffffff1f 0)}
+#days i{width:16px;height:16px;border-radius:50%;background:#ffffff17;box-shadow:inset calc(var(--p)*-.16px) 0 0 var(--pink);transition:box-shadow .6s}
 main{flex:1;overflow-y:auto;padding:4px 12px 16px;overscroll-behavior:contain;scrollbar-width:thin}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
-#hero{text-align:center;background:radial-gradient(circle at 50% 30%,#3f0713,#0d0a0f 75%);border-color:#e11d4855}
-#eyes{width:170px;height:56px;display:block;margin:auto;filter:drop-shadow(0 0 10px var(--red))}
-#eyes g{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite;transition:transform .4s}
-#hero.slain #eyes g{animation:none;transform:scaleY(.08)}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-#hero.hit{animation:hit .35s}@keyframes hit{25%{transform:translateX(-8px);filter:brightness(2)}60%{transform:translateX(7px)}}
-.hp{position:relative;height:16px;margin:10px 0 6px;border-radius:9px;background:#000;border:1px solid #e11d4866;overflow:hidden}
-.hp i,.hp u{position:absolute;inset:0 auto 0 0;transition:width .35s}
-.hp u{background:#fecdd3;transition:width .9s .25s}.hp i{background:linear-gradient(90deg,#881337,#f43f5e)}
+@property --t{syntax:'<number>';inherits:true;initial-value:0}
+#hero{--t:0;text-align:center;border-radius:180px 180px 20px 20px;padding-top:16px;background:radial-gradient(circle at 50% 28%,#35071299,#0b080d 70%);border-color:#e11d4866;box-shadow:inset 0 0 0 5px #0b080d,inset 0 0 0 6px #e11d4840;transition:--t 1.3s cubic-bezier(.3,1.3,.5,1)}
+.beast{display:block;width:100%;max-height:240px;overflow:visible;animation:sway 7s ease-in-out infinite;filter:drop-shadow(0 0 6px #41e8ffaa) drop-shadow(0 0 16px #ff2e6377)}
+@keyframes sway{0%,100%{transform:perspective(700px) rotateY(-22deg)}50%{transform:perspective(700px) rotateY(22deg)}}
+.beast .slot{fill:#41e8ff0a;stroke:#7dd3fc4d;stroke-width:.8}.beast .now .slot{fill:#ff2e6326;stroke:#fda4af;animation:pulse 1.6s infinite}@keyframes pulse{50%{fill-opacity:3;stroke-opacity:.45}}
+.beast .pc{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.2);transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.2,1.35,.4,1) var(--w),opacity .3s var(--w)}
+.beast .pc.on{opacity:1;transform:none}.beast .pc.on path{animation:snap 1.1s var(--w) backwards}@keyframes snap{0%,70%{fill:#fff}}
+.beast .pc path{stroke:#dffbff;stroke-width:.9;fill-opacity:.82}
+.beast .edge{fill:none;stroke:#67e8f9;stroke-width:1.4;opacity:.75;animation:flicker 4s infinite}@keyframes flicker{0%,91%,94%,100%{opacity:.75}92%{opacity:.15}96%{opacity:1}}
+.beast .beam{fill:#fff;opacity:.4;animation:beam 2.8s linear infinite}@keyframes beam{from{transform:translateY(0)}to{transform:translateY(176px)}}
+.beast .base{fill:none;stroke:#67e8f9;animation:flicker 3s infinite}
+.beast .solid{opacity:0;transition:opacity 1s 1.5s}.beast.full .solid{opacity:.85}.beast.full .pc path{stroke-width:0}.beast.full .edge{stroke:#fff;stroke-width:2.6}
+#hero.hit{animation:drink .6s}@keyframes drink{35%{transform:scale(1.03);filter:brightness(1.6)}}
+#app:has(#strike.on) #hero .beast{filter:brightness(1.8) drop-shadow(0 0 20px #ff2e63)}
+button:disabled{opacity:.4}
+@media(max-height:820px){#hero .beast{max-height:185px}}
+h2#stage{font-size:22px}}
+.form .moon{fill:color-mix(in srgb,#9f1239 calc(var(--t)*100%),#34343c);filter:drop-shadow(0 0 calc(var(--t)*22px) #e11d48)}
+.form .wing{transform-origin:80px 135px;transform:scale(clamp(0,(var(--t) - .45)*1.85,1));fill:#17070d;stroke:#e11d48;stroke-width:2}
+.form .body{fill:#141018;stroke:#ffffff26;transform-origin:100px 190px;transform:scaleX(calc(.8 + var(--t)*.24))}
+.form .collar{fill:#5c0a1d;stroke:#fb7185;stroke-width:1.5;opacity:clamp(0,(var(--t) - .2)*3,1);transform:translateY(calc(36px - clamp(0,(var(--t) - .2)*3,1)*36px))}
+.form .skin{fill:color-mix(in srgb,#dcd6e6 calc(var(--t)*100%),#c08a66)}
+.form .iris{fill:color-mix(in srgb,#ff1f4b calc(var(--t)*100%),#2a170d);filter:drop-shadow(0 0 calc(var(--t)*6px) #ff1f4b)}
+.form .eyes{transform-origin:100px 76px;animation:blink 4.5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.form .fangs{fill:#fff;transform-origin:100px 105px;transform:scaleY(clamp(0,(var(--t) - .1)*2,1.2))}
+.form .blood{fill:#e11d48;opacity:clamp(0,(var(--t) - .7)*4,1)}
+.form .crown{fill:#fbbf24;opacity:clamp(0,(var(--t) - .9)*10,1);transform:translateY(calc(-30px + clamp(0,(var(--t) - .9)*10,1)*30px))}
+.turned .wing path,#awake .wing path{transform-origin:80px 135px;animation:flap 1.8s ease-in-out infinite}@keyframes flap{50%{transform:rotate(9deg) scaleY(.92)}}
+#hero.hit{animation:drink .5s}@keyframes drink{35%{transform:scale(1.035);filter:brightness(1.8)}}
+#app:has(#strike.on) #hero .form{animation:tremble .1s infinite;filter:brightness(1.35)}@keyframes tremble{50%{transform:translateX(2px)}}
+h2#stage{font-size:23px;letter-spacing:.1em;margin-top:8px;text-shadow:0 0 20px var(--red)}
+.hp{position:relative;height:18px;margin:10px 0 6px;border-radius:20px;background:#000;border:1px solid #e11d4888;overflow:hidden}
+.hp i{position:absolute;inset:0 auto 0 0;transition:width .8s cubic-bezier(.3,1.3,.5,1);background:repeating-linear-gradient(115deg,#9f1239 0 14px,#e11d48 28px,#9f1239 42px);background-size:200% 100%;animation:flow 3s linear infinite;box-shadow:0 0 14px var(--red)}
+@keyframes flow{to{background-position:-93px 0}}
 .meta{display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:12px}
+#awake{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 40%,#4c0519,#050506 70%);animation:turn .7s ease-out}
+@keyframes turn{from{opacity:0;transform:scale(1.15)}}
+#awake .beast{max-width:620px;max-height:46vh}#awake h2{font-size:34px;text-shadow:0 0 30px var(--red)}#awake button{min-width:180px;background:#9f1239}
 .ex{padding:0;overflow:hidden}.ex.open{border-color:var(--red);box-shadow:0 0 26px #e11d4838}.ex.clear{border-color:#e11d4866;background:#1d0b12}
 .ex>button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:12px 14px}
 .ex>button span:nth-child(2){flex:1}.ex small{display:block;color:var(--dim);font-weight:400;font-size:12px}
@@ -44,7 +72,7 @@ main{flex:1;overflow-y:auto;padding:4px 12px 16px;overscroll-behavior:contain;sc
 .enter>*{animation:in .45s both cubic-bezier(.16,1,.3,1)}@keyframes in{from{opacity:0;transform:translateY(22px) scale(.96)}}
 .enter>:nth-child(2){animation-delay:60ms}.enter>:nth-child(3){animation-delay:120ms}.enter>:nth-child(4){animation-delay:180ms}.enter>:nth-child(n+5){animation-delay:240ms}
 #dock{display:flex;gap:8px;padding:8px 12px}
-.hold{position:relative;overflow:hidden;flex:1;min-height:58px;border-color:var(--red);background:#2a0a14;touch-action:none}
+.hold{position:relative;overflow:hidden;flex:1;min-height:60px;border-radius:30px;border-color:var(--red);background:linear-gradient(#4c0519,#24050e);box-shadow:0 0 18px #e11d4855;touch-action:none}
 .hold i{position:absolute;inset:0;background:linear-gradient(90deg,#be123c,#fb7185);transform:scaleX(0);transform-origin:left}
 .hold.on i{transform:scaleX(1);transition:transform var(--t,.42s) linear}.hold span{position:relative}
 footer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
@@ -53,7 +81,7 @@ footer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 12px
 .bars{display:flex;gap:8px;height:120px;margin-top:12px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:12px}
 .bars i{border-radius:6px;background:linear-gradient(#fb7185,#881337);min-height:4px;margin-bottom:6px;transform-origin:bottom;animation:grow .8s both}@keyframes grow{from{transform:scaleY(0)}}
 polyline{stroke-dasharray:1;animation:draw 1.2s both}@keyframes draw{from{stroke-dashoffset:1}}
-input{width:100px;min-height:44px;background:#000;border:1px solid #71717a;border-radius:12px;padding:0 12px;font-size:18px}
+input{user-select:text;width:100px;min-height:44px;background:#000;border:1px solid #71717a;border-radius:12px;padding:0 12px;font-size:18px}
 #rest{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#09090bf2;animation:in .3s}
 #rest .ring{width:250px;height:250px;font-size:52px;animation:beat 1s infinite;background:radial-gradient(#09090b 62%,#0000 64%),conic-gradient(var(--red) calc(var(--p)*1%),#ffffff14 0)}
 @keyframes beat{15%{transform:scale(1.05)}30%{transform:none}}
@@ -71,15 +99,17 @@ input{width:100px;min-height:44px;background:#000;border:1px solid #71717a;borde
 <nav id="days" aria-label="Workout days"></nav>
 <main id="main">
 <section id="hero" class="card">
-<svg id="eyes" viewBox="0 0 170 56" aria-hidden="true"><g><path d="M8 24Q40 6 74 36Q35 48 8 24ZM162 24Q130 6 96 36Q135 48 162 24Z" fill="#e11d48"/><g id="pupils" fill="#000"><ellipse cx="42" cy="30" rx="4" ry="10"/><ellipse cx="128" cy="30" rx="4" ry="10"/></g></g></svg>
-<h2 id="boss"></h2><div class="hp" role="progressbar" aria-label="Boss health" id="hpBar"><u id="ghost"></u><i id="hp"></i></div>
-<div class="meta n"><span id="dayText"></span><span id="hpText"></span></div><div class="meta" style="margin-top:8px"><span id="rankText"></span></div>
+<div id="beast"></div>
+<h2 id="stage"></h2><div class="meta" style="justify-content:center"><span id="nextText"></span></div>
+<div class="hp" role="progressbar" aria-label="Blood taken" id="hpBar"><i id="hp"></i></div>
+<div class="meta n"><span id="dayText"></span><span id="hpText"></span></div><div class="meta" style="margin-top:8px;justify-content:center"><span id="rankText"></span></div><div class="meta n" id="session" style="justify-content:center;margin-top:6px"></div>
 </section>
 <section id="list"></section>
 </main>
-<div id="dock"><button class="hold" id="strike"><i></i><span></span></button><button data-a="skip" id="skip">Skip set</button></div>
+<div id="dock"><button class="hold" id="strike"><i></i><span></span></button><button data-a="skip" id="skip">Skip</button><button data-a="undo" id="undo">Undo</button></div>
 <footer><button data-a="prev">‹ Prev</button><button data-a="today">Today</button><button data-a="report">Report</button><button data-a="next">Next ›</button></footer>
 </div>
+<div id="awake" role="dialog" aria-modal="true" aria-label="Part forged" hidden></div>
 <div id="rest" role="dialog" aria-modal="true" aria-label="Rest timer" hidden><h2>Recover</h2><div class="ring n" id="dial"></div><div class="row"><button data-a="more">+30s</button><button data-a="min">Minimize</button><button data-a="end">Skip rest</button></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <button id="intro" type="button" aria-label="Skip intro"><canvas></canvas></button>
@@ -287,7 +317,64 @@ function playIntro(el, done) {
 }
 
 const KEY = 'vamps_gym_v3_glass';
-const BOSS = { Sun: 'The Pale Runner', Mon: 'The Iron Warden', Tue: 'The Chain Reaper', Wed: 'The Stone Colossus', Thu: 'The Crimson Duke', Sat: 'The Grave Titan' };
+const STAGES = [['Dormant', 0], ['Stirring', 1], ['Taking shape', 25], ['Half formed', 50], ['Almost whole', 75], ['Forged', 100]];
+const PARTS = { Sun: 'Upper Wings', Mon: 'The Chest', Tue: 'Outer Wings', Wed: 'Lower Wings', Thu: 'Head and Ears', Sat: 'Core and Tail' };
+// Original bat silhouette, cut into jigsaw pieces. Each training day owns one region.
+const SIL = 'M200 62L190 58L182 22L173 66Q150 80 128 62L121 38L112 56Q70 28 6 22Q42 54 40 100Q62 80 85 107L82 132Q108 113 130 136L137 164Q154 143 174 150L188 188L200 166L212 188L226 150Q246 143 263 164L270 136Q292 113 318 132L315 107Q338 80 360 100Q358 54 394 22Q330 28 288 56L279 38L272 62Q250 80 227 66L218 22L210 58Z';
+let cells, svgCount = 0;
+function puzzle() {
+  if (cells) return cells;
+  const g2 = document.createElement('canvas').getContext('2d'), shape = new Path2D(SIL), S = 19;
+  const sign = (a, b) => (a * 7 + b * 11 + a * b) % 2 ? 1 : -1;
+  const edge = (x1, y1, x2, y2, d) => { const p = (t, h) => `${x1 + (x2 - x1) * t - (y2 - y1) * d * h} ${y1 + (y2 - y1) * t + (x2 - x1) * d * h}`; return `L${p(.38, 0)}C${p(.2, .3)} ${p(.8, .3)} ${p(.62, 0)}L${x2} ${y2}`; };
+  cells = [];
+  for (let j = 0; j < 10; j++) for (let i = 0; i < 22; i++) {
+    const x = 200 + (i - 11) * S, y = 14 + j * S;
+    let n = 0, sx = 0, sy = 0;
+    for (let a = 2; a < S; a += 4) for (let b = 2; b < S; b += 4) if (g2.isPointInPath(shape, x + a, y + b)) { n++; sx += x + a; sy += y + b; }
+    if (!n) continue;
+    const cx = sx / n, cy = sy / n;
+    cells.push({ day: 'Tue', cx, cy, far: Math.hypot(cx - 200, cy - 100),
+      d: `M${x} ${y}` + edge(x, y, x + S, y, sign(i, j)) + edge(x + S, y, x + S, y + S, sign(i + 1, j + 3)) + edge(x + S, y + S, x, y + S, -sign(i, j + 1)) + edge(x, y + S, x, y, -sign(i, j + 3)) + 'Z' });
+  }
+  // Every day gets pieces in proportion to its sets, so each set places at least one.
+  const free = [...cells];
+  [['Thu', 0, 60], ['Mon', 0, 100], ['Sat', 0, 150], ['Sun', 75, 75], ['Wed', 70, 130]].forEach(([day, dx, y]) => {
+    const near = c => Math.hypot(Math.abs(c.cx - 200) - dx, c.cy - y);
+    free.sort((a, b) => near(a) - near(b));
+    free.splice(0, Math.floor(cells.length * count(day).total / week().total)).forEach(c => c.day = day);
+  });
+  return cells.sort((a, b) => a.far - b.far);
+}
+const share = c => c.total ? c.done / c.total : 0;
+function batSVG() {
+  const id = ++svgCount, clip = `clip-path="url(#c${id})"`;
+  const days = WORKOUT_DAYS.map(d => ({ d, list: puzzle().filter(c => c.day === d) }));
+  return `<svg class="beast" viewBox="0 0 400 224" role="img" aria-label="Hologram bat puzzle">
+<defs><clipPath id="c${id}"><path d="${SIL}"/></clipPath><linearGradient id="g${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="200"><stop stop-color="#22d3ee"/><stop offset=".3" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#ff2e63"/><stop offset=".7" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<pattern id="s${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" opacity=".4"/></pattern></defs>
+<ellipse class="base" cx="200" cy="212" rx="90" ry="9"/><ellipse class="base" cx="200" cy="212" rx="52" ry="5"/><path d="M148 212L20 40H380L252 212Z" fill="#22d3ee" opacity=".05"/>
+${days.map(x => `<g data-part="${x.d}">${x.list.map(c => `<path class="slot" ${clip} d="${c.d}"/>`).join('')}</g>`).join('')}
+<path class="solid" d="${SIL}" fill="url(#g${id})"/>
+${days.map(x => x.list.map((c, k) => { const a = Math.random() * 6.28; return `<g class="pc" data-d="${x.d}" style="--x:${(Math.cos(a) * 190).toFixed()}px;--y:${(Math.sin(a) * 140).toFixed()}px;--r:${(Math.random() * 360 - 180).toFixed()}deg;--w:${(k * .035).toFixed(2)}s"><path ${clip} fill="url(#g${id})" d="${c.d}"/></g>`; }).join('')).join('')}
+<g ${clip}><rect width="400" height="200" fill="url(#s${id})"/><rect class="beam" y="12" width="400" height="4"/></g>
+<path class="edge" d="${SIL}"/></svg>`;
+}
+function light(svg) {
+  WORKOUT_DAYS.forEach(d => {
+    const s = share(count(d)), list = svg.querySelectorAll(`.pc[data-d="${d}"]`);
+    const n = s === 1 ? list.length : s ? Math.max(1, Math.floor(list.length * s)) : 0;
+    list.forEach((p, k) => p.classList.toggle('on', k < n));
+    svg.querySelector(`[data-part="${d}"]`).classList.toggle('now', d === state.selectedDay);
+  });
+  svg.classList.toggle('full', share(week()) === 1);
+}
+function grow() {
+  const box = $('beast');
+  if (!box.firstElementChild) { box.innerHTML = batSVG(); box.getBoundingClientRect(); }
+  light(box.firstElementChild);
+}
+const stageAt = (done, total) => STAGES.filter(x => done * 100 >= x[1] * total).length - 1;
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const today = () => DAYS_ORDER[new Date().getDay()];
@@ -298,7 +385,8 @@ const state = {
   selectedDay: today(),
   workouts: saved?.workouts || JSON.parse(JSON.stringify(DEFAULT_SPLIT)),
   weight: saved?.weight || { previous: 82, current: 82, goal: 68, history: [{ date: shortDate(), value: 82 }] },
-  lifts: saved?.lifts || {}
+  lifts: saved?.lifts || {},
+  sessions: saved?.sessions || {}
 };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { shout('Could not save'); } };
 const on = localStorage.getItem('vamp_fx') !== 'off';
@@ -310,12 +398,13 @@ const count = day => {
   return { total: sets.length, done, cross: sets.filter(v => v === 'cross').length, pct: sets.length ? Math.round(done / sets.length * 100) : 0 };
 };
 const week = () => WORKOUT_DAYS.map(count).reduce((a, c) => ({ total: a.total + c.total, done: a.done + c.done, cross: a.cross + c.cross }), { total: 0, done: 0, cross: 0 });
-const RANKS = [['Fledgling', 0], ['Night Stalker', 150], ['Blood Knight', 400], ['Vampire Lord', 700]];
-const rankOf = () => RANKS.filter(r => week().done * 10 >= r[1]).length - 1;
+const RANKS = [['Initiate', 0], ['Night Stalker', 150], ['Blood Knight', 400], ['Vampire Lord', 700]];
+const rankOf = (done = week().done) => RANKS.filter(r => done * 10 >= r[1]).length - 1;
 
 // ---------- effects ----------
 const fx = $('fx'), g = fx.getContext('2d');
-let parts = [];
+let parts = [], food = [];
+const feed = (x, y, day) => { for (let i = 0; on && i < 22; i++) food.push({ x, y, day, t: -Math.random() * .5, u: Math.random(), v: Math.random() }); };
 const size = () => { fx.width = innerWidth; fx.height = innerHeight; };
 addEventListener('resize', size); size();
 const sparks = (x, y, n, color) => { for (let i = 0; on && i < n; i++) { const a = Math.random() * 6.283, v = 2 + Math.random() * 7; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, l: 1, c: color }); } };
@@ -326,6 +415,16 @@ const embers = Array.from({ length: on ? 45 : 0 }, () => ({ x: Math.random() * i
   for (const e of embers) { e.y -= e.v; if (e.y < 0) e.y = fx.height; g.fillRect(e.x + Math.sin(e.y / 40) * 8, e.y, 2, 2); }
   parts = parts.filter(p => (p.l -= .022) > 0);
   for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vy += .22; p.vx *= .98; g.globalAlpha = p.l; g.fillStyle = p.c; g.fillRect(p.x, p.y, 2 + 3 * p.l, 2 + 3 * p.l); }
+  if (food.length) {
+    const r = document.querySelector(`#beast [data-part="${food[0].day}"]`).getBoundingClientRect();
+    food = food.filter(f => (f.t += .015) < 1);
+    g.fillStyle = '#ff2e57'; g.globalAlpha = 1;
+    for (const f of food) {
+      if (f.t < 0) continue;
+      const k = f.t * f.t, wave = Math.sin(f.t * 9 + f.u * 9) * 34 * (1 - f.t);
+      g.beginPath(); g.arc(f.x + (r.left + r.width * f.u - f.x) * k + wave, f.y + (r.top + r.height * f.v - f.y) * k, 1.5 + 3 * (1 - f.t), 0, 6.283); g.fill();
+    }
+  }
   g.globalAlpha = 1; requestAnimationFrame(loop);
 })();
 const fly = (cls, html, frames, ms) => { const el = document.body.appendChild(Object.assign(document.createElement('div'), { className: cls, innerHTML: html })); el.animate(frames, { duration: ms, fill: 'forwards', easing: 'ease-out' }).onfinish = () => el.remove(); };
@@ -346,29 +445,34 @@ function render() {
   $('hero').hidden = $('dock').hidden = report;
   const list = $('list');
   list.classList.remove('enter');
-  if (report) list.innerHTML = reportHTML();
+  if (report) { list.innerHTML = reportHTML(); list.getBoundingClientRect(); light(list.querySelector('.beast')); }
   else {
-    const d = state.workouts[day], c = count(day), left = 100 - c.pct, won = c.total > 0 && c.done === c.total, t = target();
+    const d = state.workouts[day], c = count(day), won = c.total > 0 && c.done === c.total, t = target();
     const show = open ?? t;
-    $('boss').textContent = won ? `${BOSS[day]} is slain` : BOSS[day];
-    $('hero').classList.toggle('slain', won);
-    $('hp').style.width = $('ghost').style.width = left + '%';
-    $('hpBar').setAttribute('aria-valuenow', left);
+    const stage = stageAt(c.done, c.total), nxt = STAGES[stage + 1];
+    const need = nxt ? Math.max(1, Math.ceil(nxt[1] * c.total / 100) - c.done) : 0;
+    if (fresh) $('beast').innerHTML = '';
+    grow();
+    $('stage').textContent = PARTS[day];
+    $('nextText').textContent = nxt ? `${STAGES[stage][0]} · ${need} more ${need === 1 ? 'set' : 'sets'} until ${nxt[0].toLowerCase()}` : 'Forged. These pieces are locked in.';
+    $('hp').style.width = c.pct + '%';
+    $('hpBar').setAttribute('aria-valuenow', c.pct);
     $('dayText').textContent = `${d.dayName} · ${d.title}`;
     $('hpText').textContent = `${c.done}/${c.total} sets`;
-    $('rankText').textContent = `${d.subtitle} — ${RANKS[rankOf()][0]}, ${week().done * 10} XP`;
+    $('rankText').textContent = `Bat ${Math.round(share(week()) * 100)}% assembled · ${RANKS[rankOf()][0]}, ${week().done * 10} XP`;
     list.innerHTML = d.exercises.map((e, i) => {
       const n = e.sets.filter(v => v === 'done').length, clear = n === e.sets.length, lift = state.lifts[e.name] || {};
       return `<article class="card ex ${show === i ? 'open' : ''} ${clear ? 'clear' : ''}" id="ex${i}">
 <button data-a="open" data-i="${i}" aria-expanded="${show === i}"><span class="tier n">${e.tier === 'Cardio' ? '♥' : esc(e.tier)}</span><span>${esc(e.name)}<small>${e.tier === 'Cardio' ? 'Cardio' : 'Tier ' + esc(e.tier)}${lift.kg ? ` · ${lift.kg} kg` : ''}</small></span><b class="n">${clear ? '✓' : `${n}/${e.sets.length}`}</b></button>
 ${show !== i ? '' : `<div class="body"><div class="row">${e.sets.map((v, j) => `<button class="pip ${v} n" data-a="pip" data-i="${i}" data-j="${j}" aria-label="Set ${j + 1}: ${v === 'none' ? 'not done' : v === 'done' ? 'done' : 'skipped'}">${v === 'done' ? '✓' : v === 'cross' ? '✗' : j + 1}</button>`).join('')}</div>
-${e.tier === 'Cardio' ? '' : `<div class="row"><button data-a="kg" data-i="${i}" data-v="-2.5" aria-label="Lower weight">−2.5</button><span class="grow n" style="text-align:center">${lift.kg || 0} kg<small>Best ${lift.best || 0} kg</small></span><button data-a="kg" data-i="${i}" data-v="2.5" aria-label="Raise weight">+2.5</button></div>`}
+${e.tier === 'Cardio' ? '' : `<div class="row"><button data-a="kg" data-i="${i}" data-v="-2.5" aria-label="Lower weight">−2.5</button><label class="grow n" style="text-align:center"><input data-kg="${i}" type="number" inputmode="decimal" step="0.5" min="0" value="${lift.kg || ''}" placeholder="kg" aria-label="Weight in kg"><small style="display:block">Best ${lift.best || 0} kg</small></label><button data-a="kg" data-i="${i}" data-v="2.5" aria-label="Raise weight">+2.5</button></div>`}
 <div class="row"><button data-a="sets" data-i="${i}" data-v="-1">− Set</button><button data-a="sets" data-i="${i}" data-v="1">+ Set</button><button class="grow" data-a="all" data-i="${i}">${clear ? 'Clear all' : 'Mark all done'}</button></div></div>`}
 </article>`;
     }).join('');
     const e = d.exercises[t];
-    $('strike').querySelector('span').textContent = e ? `Hold to strike · ${e.name}, set ${e.sets.indexOf('none') + 1}` : won ? 'Boss slain' : 'No sets left';
+    $('strike').querySelector('span').textContent = e ? `Hold to feed · ${e.name}, set ${e.sets.indexOf('none') + 1}` : won ? `${PARTS[day]} forged` : 'No sets left';
     $('strike').disabled = $('skip').disabled = !e;
+    $('undo').disabled = !past.length;
   }
   if (fresh) { void list.offsetWidth; list.classList.add('enter'); $('main').scrollTop = 0; }
 }
@@ -377,7 +481,7 @@ function reportHTML() {
   const lo = Math.min(...h.map(p => p.value)) - .5, hi = Math.max(...h.map(p => p.value)) + .5;
   const pts = h.map((p, i) => `${10 + i * 280 / Math.max(h.length - 1, 1)},${70 - (p.value - lo) / (hi - lo) * 60}`).join(' ');
   const delta = wt.current - wt.previous, goal = wt.current - wt.goal;
-  return `<div class="card" style="text-align:center"><h2>Weekly Report</h2><div class="ring n" style="--p:${pct}">${pct}%</div><p>${RANKS[rankOf()][0]} · ${w.done * 10} XP</p></div>
+  return `<div class="card" id="weekBat">${batSVG()}</div><div class="card" style="text-align:center"><h2>Bloodline Report</h2><div class="ring n" style="--p:${pct}">${pct}%</div><p>${RANKS[rankOf()][0]} · ${w.done * 10} XP</p></div>
 <div class="stats"><div class="card">Done<b class="n">${w.done}</b></div><div class="card">Skipped<b class="n">${w.cross}</b></div><div class="card">Total<b class="n">${w.total}</b></div></div>
 <div class="card"><h3 class="t">Day by day</h3><div class="bars">${WORKOUT_DAYS.map(d => `<div><span class="n">${count(d).pct}%</span><i style="height:${count(d).pct * .65}px"></i>${d}</div>`).join('')}</div></div>
 <div class="card"><h3 class="t">Weight</h3><p class="n">${wt.previous.toFixed(1)} → ${wt.current.toFixed(1)} kg (${delta > 0 ? '+' : ''}${delta.toFixed(1)})</p><small>Goal ${wt.goal.toFixed(1)} kg, ${goal > 0 ? goal.toFixed(1) + ' kg to go' : 'reached'}</small>
@@ -387,38 +491,51 @@ ${h.length > 1 ? `<svg viewBox="0 0 300 80" width="100%" role="img" aria-label="
 }
 
 // ---------- actions ----------
+const past = [];
+const snap = () => { past.push({ day: state.selectedDay, sets: state.workouts[state.selectedDay].exercises.map(e => [...e.sets]) }); $('undo').disabled = false; };
 let combo = 0, lastHit = 0, audio, end = 0, total = 90, popup;
-function mark(i, j, value, x = innerWidth / 2, y = innerHeight / 2) {
-  const day = state.selectedDay, e = state.workouts[day].exercises[i], level = rankOf();
+function mark(i, j, value, x = innerWidth / 2, y = innerHeight / 2, before = week().done) {
+  const day = state.selectedDay, e = state.workouts[day].exercises[i], level = rankOf(before);
   e.sets[j] = value;
   if (value === 'done') {
+    if (state.sessions[day]?.date !== new Date().toDateString()) state.sessions[day] = { date: new Date().toDateString(), start: Date.now() };
     combo = Date.now() - lastHit < 240000 ? combo + 1 : 1; lastHit = Date.now();
     const lift = state.lifts[e.name];
     if (lift?.kg) { if (lift.best && lift.kg > lift.best) shout(`New record: ${lift.kg} kg`, .25, 2000); lift.best = Math.max(lift.best || 0, lift.kg); }
-    sparks(x, y, 70, '#fb7185'); sparks(x, y, 30, '#fbbf24'); bats(x, y, 3 + Math.min(combo, 8));
-    shout(combo > 1 ? `Combo x${combo}` : '+10 XP');
+    sparks(x, y, 30, '#fbbf24'); feed(x, y, day); bats(x, y, 3 + Math.min(combo, 8));
+    shout(combo > 1 ? `Combo x${combo}` : `+${(week().done - before) * 10} XP`);
     navigator.vibrate?.(30);
     $('hero').classList.remove('hit'); void $('hero').offsetWidth; $('hero').classList.add('hit');
     const c = count(day);
-    if (c.done === c.total) { stopRest(); setTimeout(() => { shout(`${BOSS[day]} is slain`, .45, 3000); bats(innerWidth / 2, innerHeight, 60); sparks(innerWidth / 2, innerHeight / 3, 200, '#fda4af'); }, 700); }
-    else startRest(90);
+    const old = stageAt(c.done - (week().done - before), c.total), now = stageAt(c.done, c.total);
+    if (c.done === c.total) { stopRest(); setTimeout(() => awaken(day), 1800); }
+    else { startRest(90); if (now > old) setTimeout(() => { shout(`${PARTS[day]}: ${STAGES[now][0]}`, .2, 2200); bats(innerWidth / 2, innerHeight * .3, 18); }, 600); }
     if (rankOf() > level) setTimeout(() => shout(`Rank up: ${RANKS[rankOf()][0]}`, .3, 2200), 900);
   } else combo = 0;
   const finished = !e.sets.includes('none');
   if (finished && open === i) open = null;
   save(); render();
-  if (finished && target() >= 0) $('ex' + target()).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+function awaken(day) {
+  const el = $('awake'), alive = week().done === week().total;
+  el.innerHTML = batSVG() + `<h2>${alive ? 'The bat is whole' : PARTS[day] + ' forged'}</h2><p>${alive ? 'Every piece is in place.' : `${Math.round(share(week()) * 100)}% of the week is assembled.`}</p><button data-a="rise">Rise</button>`;
+  food.length = 0;
+  el.hidden = false; el.getBoundingClientRect(); light(el.querySelector('.beast'));
+  el.querySelector('button').focus();
+  bats(innerWidth / 2, innerHeight, 60); sparks(innerWidth / 2, innerHeight * .4, 220, '#fb7185'); navigator.vibrate?.([100, 60, 100, 60, 300]);
 }
 function startRest(sec) {
   total = sec; end = Date.now() + sec * 1000;
   audio ||= window.AudioContext && new AudioContext();
   clearTimeout(popup);
-  if (on && $('rest').hidden) popup = setTimeout(() => { $('rest').hidden = false; }, 1400);
+  if (on && $('rest').hidden) popup = setTimeout(() => { $('rest').hidden = false; }, 2800);
   tick();
 }
 function stopRest() { end = 0; clearTimeout(popup); $('rest').hidden = true; $('restPill').textContent = 'Rest 90s'; }
 function tick() {
-  $('clock').textContent = new Date().toLocaleTimeString('en-GB');
+  const run = state.sessions[state.selectedDay];
+  $('session').textContent = run?.date === new Date().toDateString() ? `Started ${new Date(run.start).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} · ${Math.floor((Date.now() - run.start) / 60000)} min in` : '';
+  $('clock').textContent = new Date().toLocaleTimeString('en-US');
   if (!end) return;
   const left = Math.ceil((end - Date.now()) / 1000);
   if (left <= 0) {
@@ -437,14 +554,16 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]');
   if (!b) return;
   const { a, d } = b.dataset, i = +b.dataset.i, v = +b.dataset.v, e = state.workouts[state.selectedDay]?.exercises[i];
-  if (a === 'day') go(d);
+  if (['pip', 'all', 'sets', 'skip'].includes(a)) snap();
+  if (a === 'undo') { const u = past.pop(); if (!u) return; state.workouts[u.day].exercises.forEach((x, k) => x.sets = u.sets[k]); state.selectedDay = u.day; open = null; combo = 0; stopRest(); save(); render(); }
+  else if (a === 'day') go(d);
   else if (a === 'prev') step(-1);
   else if (a === 'next') step(1);
   else if (a === 'today') go(today());
   else if (a === 'report') go('Fri');
   else if (a === 'open') { open = b.getAttribute('aria-expanded') === 'true' ? -1 : i; render(); }
   else if (a === 'pip') { const j = +b.dataset.j; mark(i, j, { none: 'done', done: 'cross', cross: 'none' }[e.sets[j]], ev.clientX || undefined, ev.clientY || undefined); }
-  else if (a === 'all') { const clear = e.sets.every(s => s === 'done'); e.sets = e.sets.map((s, j) => clear ? 'none' : j === e.sets.length - 1 ? s : 'done'); clear ? (save(), render()) : mark(i, e.sets.length - 1, 'done'); }
+  else if (a === 'all') { const clear = e.sets.every(s => s === 'done'), before = week().done; e.sets = e.sets.map((s, j) => clear ? 'none' : j === e.sets.length - 1 ? s : 'done'); clear ? (save(), render()) : mark(i, e.sets.length - 1, 'done', undefined, undefined, before); }
   else if (a === 'sets') { if (v > 0 && e.sets.length < 10) e.sets.push('none'); if (v < 0 && e.sets.length > 1) e.sets.pop(); save(); render(); }
   else if (a === 'kg') { const l = state.lifts[e.name] ||= {}; l.kg = Math.max(0, (l.kg || 0) + v); save(); render(); }
   else if (a === 'skip') { const t = target(); if (t >= 0) mark(t, state.workouts[state.selectedDay].exercises[t].sets.indexOf('none'), 'cross'); }
@@ -459,31 +578,34 @@ document.addEventListener('click', ev => {
   else if (a === 'more') startRest(Math.ceil((end - Date.now()) / 1000) + 30);
   else if (a === 'min') $('rest').hidden = true;
   else if (a === 'end') stopRest();
+  else if (a === 'rise') $('awake').hidden = true;
   else if (a === 'fx') { localStorage.setItem('vamp_fx', on ? 'off' : 'on'); location.reload(); }
 });
+document.addEventListener('change', ev => { const i = ev.target.dataset.kg; if (i === undefined) return; const name = state.workouts[state.selectedDay].exercises[i].name; (state.lifts[name] ||= {}).kg = Math.max(0, parseFloat(ev.target.value) || 0); save(); });
 // Press and hold, so a stray tap never logs a set or wipes the week. Keyboard activates directly.
 let holding;
 const cancel = () => { clearTimeout(holding); document.querySelectorAll('.hold.on').forEach(b => b.classList.remove('on')); };
 const fire = (b, x, y) => {
   cancel();
-  if (b.id === 'reset') { WORKOUT_DAYS.forEach(d => state.workouts[d].exercises.forEach(e => e.sets = e.sets.map(() => 'none'))); save(); render(); shout('A new week rises'); bats(innerWidth / 2, innerHeight, 30); return; }
+  if (b.id === 'reset') { WORKOUT_DAYS.forEach(d => state.workouts[d].exercises.forEach(e => e.sets = e.sets.map(() => 'none'))); past.length = 0; state.sessions = {}; save(); render(); shout('A new week rises'); bats(innerWidth / 2, innerHeight, 30); return; }
   const t = target();
+  $('main').scrollTo({ top: 0, behavior: 'smooth' });
+  if (t >= 0) snap();
   if (t >= 0) mark(t, state.workouts[state.selectedDay].exercises[t].sets.indexOf('none'), 'done', x, y);
 };
 document.addEventListener('pointerdown', ev => { const b = ev.target.closest('.hold'); if (!b || b.disabled) return; b.classList.add('on'); holding = setTimeout(() => fire(b, ev.clientX, ev.clientY), b.id === 'reset' ? 1100 : 420); });
 ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, cancel));
 document.addEventListener('click', ev => { const b = ev.target.closest('.hold'); if (b && ev.detail === 0) fire(b); });
 document.addEventListener('contextmenu', ev => { if (ev.target.closest('.hold')) ev.preventDefault(); });
-addEventListener('keydown', ev => { if (ev.key === 'Escape') $('rest').hidden = true; if (!ev.target.matches('input') && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) step(ev.key === 'ArrowLeft' ? -1 : 1); });
+addEventListener('keydown', ev => { if (ev.key === 'Escape') $('rest').hidden = $('awake').hidden = true; if (!ev.target.matches('input') && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) step(ev.key === 'ArrowLeft' ? -1 : 1); });
 let sx, sy;
 $('main').addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; }, { passive: true });
 $('main').addEventListener('touchend', ev => { const dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); }, { passive: true });
-addEventListener('pointermove', ev => { if (on) $('pupils').style.transform = `translate(${(ev.clientX / innerWidth - .5) * 14}px,${(ev.clientY / innerHeight - .5) * 6}px)`; });
 $('fxBtn').textContent = on ? 'FX on' : 'FX off';
 render();
 const intro = $('intro');
 let over = false;
-const finish = () => { if (over) return; over = true; intro.classList.add('out'); shown = null; render(); setTimeout(() => intro.remove(), 800); };
+const finish = () => { if (over) return; over = true; intro.classList.add('out'); shown = null; $('beast').innerHTML = ''; render(); setTimeout(() => intro.remove(), 800); };
 intro.onclick = finish;
 if (on) { intro.focus(); playIntro(intro, finish); } else intro.remove();
 </script></body></html>
